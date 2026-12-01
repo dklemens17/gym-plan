@@ -33,6 +33,25 @@ A third workout for the field, using cones, a plyo box, dumbbells, a stopwatch a
 - **The Field day PR Challenge** rotates through the block: fastest drill time, feint strength, single-leg lift, and fastest drill time in test week.
 - The Field day has its own warm-up: jog and move, leg swings, world's greatest stretch, A-skips, build-up runs and landing prep.
 
+## Squad competition
+
+Train with friends or teammates and compete. It works on any day, and it's built for the Field day.
+
+- **Who's training today?** Add players by name and tick who is in. Names are saved and the squad carries over to the next session. The "Main log" player is the athlete whose sets fill the training log.
+- **Events:** today's timed drills and sprints, plus the PR Challenge exercise, are events by default. You can add any of today's measurable exercises, or the bonus push-ups and hollow-body hold.
+  - **Fastest time:** sprints and timed drills.
+  - **Longest hold:** holds.
+  - **Max reps:** only exercises where an all-out set is safe: push-ups, lunges, step-ups, lateral lunges and similar. Plyometrics, feints and heavy bars are left out.
+- **Heat timer:** one clock with a big stop button for each runner.
+  - Race everyone together and tap each name as they finish.
+  - Or time players one at a time.
+  - For a hold-off, tap each name as that player drops.
+  - Results can also be typed in, and Undo removes a mistake.
+- **Leaderboard:** each event scores points by place. With 4 players, 1st gets 4 points, 2nd gets 3, and so on. A podium and standings table rank the day.
+- **Celebrations:** confetti and a callout when someone takes the lead. A "PB" badge shows when a player beats their best from an earlier session.
+- **From Run workout:** a "Time the squad" or "Squad max reps" button on each event opens the competition right at that exercise. The main athlete's result is also logged as their set.
+- **Progress tab:** "Squad records" shows every player's all-time best in each event.
+
 ## Why each exercise matters
 
 Every exercise shows a blue **On the pitch** box. It has a headline payoff and a one-line explanation of how the exercise helps in a game. A few examples:

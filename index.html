@@ -388,6 +388,67 @@ td.num, th.num { text-align: right; }
 @media (prefers-reduced-motion: reduce) {
   .splash-rays, .splash-in, .splash-title, .pr-card, .chal-callout, .chal-banner, .ex.challenge.flash { animation: none; }
 }
+/* Squad competition */
+.comp { position: fixed; inset: 0; z-index: 50; background: var(--bg); display: flex; flex-direction: column; }
+.comp[hidden] { display: none; }
+.squad-card h2 svg { width: 22px; height: 22px; vertical-align: -3px; margin-right: 6px; color: var(--sky); }
+.mini-board { list-style: none; margin: 0 0 10px; padding: 0; }
+.mini-board li { display: flex; align-items: center; gap: 10px; padding: 6px 0; border-bottom: 1px solid var(--line); }
+.mini-board li span:not(.medal) { flex: 1; font-weight: 600; }
+.medal { display: inline-grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; font: 700 15px/1 "Barlow Condensed", sans-serif; background: var(--field); color: var(--muted); border: 1px solid var(--line); flex: none; }
+.medal.m1 { background: #F5C518; color: #11233A; border-color: transparent; }
+.medal.m2 { background: #C9D2DA; color: #11233A; border-color: transparent; }
+.medal.m3 { background: #D98E4F; color: #fff; border-color: transparent; }
+.sq-list { display: flex; flex-direction: column; gap: 8px; }
+.sq-row { display: grid; grid-template-columns: 28px 1fr auto; gap: 8px; align-items: center; }
+.sq-row input[type=checkbox] { width: 24px; height: 24px; accent-color: var(--cone); margin: 0; }
+.sq-name { height: 44px; border: 1px solid var(--line); border-radius: 8px; background: var(--field); padding: 0 12px; font-size: 17px; font-weight: 600; min-width: 0; }
+.sq-tag { font-size: 12px; color: var(--muted); }
+.sq-del { border: 0; background: transparent; color: var(--muted); text-decoration: underline; font-size: 14px; padding: 8px 4px; }
+.podium { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; align-items: end; margin: 8px 0 12px; }
+.pod { display: flex; flex-direction: column; align-items: center; gap: 2px; text-align: center; }
+.pod-name { font: 600 17px/1.1 "Barlow Condensed", sans-serif; overflow-wrap: anywhere; }
+.pod-pts { font-size: 13px; color: var(--muted); margin-bottom: 4px; }
+.pod-block { width: 100%; display: grid; place-items: center; border-radius: 8px 8px 0 0; font: 700 28px/1 "Barlow Condensed", sans-serif; color: #11233A; }
+.pod.p1 .pod-block { height: 84px; background: #F5C518; }
+.pod.p2 .pod-block { height: 62px; background: #C9D2DA; }
+.pod.p3 .pod-block { height: 46px; background: #D98E4F; color: #fff; }
+.ev.focus { border-color: var(--cone); box-shadow: 0 0 0 3px var(--cone-soft); }
+.ev-hd { display: flex; justify-content: space-between; gap: 8px; align-items: flex-start; }
+.ev-del, .sq-del { flex: none; }
+.ev-del { border: 0; background: transparent; color: var(--muted); text-decoration: underline; font-size: 13px; padding: 4px; }
+.heat-all, .squad-btn { display: flex; align-items: center; justify-content: center; gap: 8px; }
+.heat-all { margin: 4px 0 10px; background: var(--turf); }
+.squad-btn { background: var(--sky); margin: 4px 0; }
+.heat-all svg, .squad-btn svg { width: 22px; height: 22px; }
+.squad-lead { margin: 0 0 12px; text-align: center; }
+.crow { display: grid; grid-template-columns: 34px 1fr auto; gap: 6px 8px; align-items: center; padding: 10px 0; border-top: 1px solid var(--line); }
+.cname { font-weight: 600; font-size: 17px; min-width: 0; overflow-wrap: anywhere; }
+.cname small { display: block; font-weight: 400; font-size: 13px; color: var(--muted); }
+.cbest { font: 700 26px/1 "Barlow Condensed", sans-serif; font-variant-numeric: tabular-nums; }
+.cin { grid-column: 2 / -1; display: flex; gap: 6px; }
+.cin input { flex: 1; min-width: 0; height: 42px; border: 1px solid var(--line); border-radius: 8px; background: var(--field); padding: 0 10px; font: 600 18px/1 "Barlow Condensed", sans-serif; }
+.cbtn { height: 42px; padding: 0 12px; border-radius: 8px; border: 1px solid var(--line); background: var(--card); font-weight: 600; display: grid; place-items: center; flex: none; }
+.cbtn.watch { color: var(--turf); border-color: var(--turf); }
+.cbtn svg { width: 22px; height: 22px; }
+.cbtn.undo { color: var(--muted); font-weight: 500; }
+.pb { display: inline-block; margin-left: 6px; padding: 1px 6px; border-radius: 5px; background: #F5C518; color: #11233A; font: 700 12px/1.3 Barlow, sans-serif; vertical-align: 2px; }
+.add-ev { display: grid; grid-template-columns: 1fr auto; gap: 8px; }
+.add-ev select { height: 48px; border: 1px solid var(--line); border-radius: 8px; background: var(--field); padding: 0 8px; font-size: 15px; min-width: 0; }
+.add-ev .btn { width: auto; padding: 0 18px; height: 48px; }
+.heat-title { margin: 0 0 4px; font: 700 30px/1.05 "Barlow Condensed", sans-serif; }
+.chips-pick { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 12px; }
+.pick { height: 40px; padding: 0 14px; border-radius: 999px; border: 1px solid var(--line); background: var(--card); font-weight: 600; }
+.pick.on { background: var(--ink); color: var(--card); border-color: var(--ink); }
+.lanes { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 12px 0; }
+.lane { min-height: 96px; border-radius: 12px; border: 2px solid var(--line); background: var(--card); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; padding: 8px; }
+.lane:only-child { grid-column: 1 / -1; min-height: 150px; }
+.lane:not(:disabled) { border-color: var(--turf); background: var(--turf-soft); }
+.lane.done { border-color: var(--cone); background: var(--cone-soft); }
+.lane-name { font: 700 24px/1.05 "Barlow Condensed", sans-serif; overflow-wrap: anywhere; }
+.lane-t { font-size: 14px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.lane.done .lane-t { color: var(--ink); font: 700 24px/1 "Barlow Condensed", sans-serif; }
+.sq-rec { margin: 14px 0 4px; font: 600 18px/1.1 "Barlow Condensed", sans-serif; }
 .toast {
   position: fixed; left: 50%; bottom: calc(90px + env(safe-area-inset-bottom)); transform: translateX(-50%);
   background: var(--ink); color: var(--card); padding: 10px 16px; border-radius: 8px; font-weight: 500; z-index: 60;
@@ -403,6 +464,7 @@ td.num, th.num { text-align: right; }
 <main class="wrap" id="main"></main>
 <div class="timer" id="timer" hidden></div>
 <section class="run" id="run" hidden role="dialog" aria-modal="true" aria-label="Run workout"></section>
+<section class="comp" id="comp" hidden role="dialog" aria-modal="true" aria-label="Squad competition"></section>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <div class="pr-pop" id="pr" hidden></div>
 <canvas id="confetti" hidden aria-hidden="true"></canvas>
@@ -1998,7 +2060,8 @@ function renderDay(d) {
     ${day.field ? `<p class="weekhint field-note">${FIELD_NOTE}</p>` : ''}
     <div class="meter" aria-hidden="true"><i id="meter" style="width:${pct}%"></i></div>
     <div class="run-cta"><button class="btn" data-act="run">${ICON_PLAY}${s && s.done ? 'Run it again' : c.done > 0 ? 'Resume workout' : 'Run workout'}</button></div>
-    ${challengeCallout(w, d, true)}`;
+    ${challengeCallout(w, d, true)}
+    ${squadCard(w, d)}`;
 
   html += setupPanel(w, d);
   if (isTest(w)) html += testPanel(w);
@@ -2219,6 +2282,7 @@ function renderProgress() {
         ? `<table><thead><tr><th>Week</th>${LIFTS.map(L => `<th class="num">${L.label}</th>`).join('')}</tr></thead><tbody>${liftRows.join('')}</tbody></table>`
         : '<p>Check off a weighted set and it shows up here.</p>'}
     </section>
+    ${squadRecordsHtml()}
     <section class="sec">
       <h2>Backup</h2>
       <p>The log lives in this phone's browser. Export a backup now and then, or to move it to another device.</p>
@@ -2541,6 +2605,7 @@ function renderRun() {
         <p class="run-tip">${esc(inf.tip)}</p>
         ${rec ? `<p class="run-last rec">${ICON_TROPHY}Record: ${esc(rec)}</p>` : ''}
         ${ll ? `<p class="run-last">${esc(ll)}</p>` : ''}
+        ${squadRunBtn(ex, w, d, inf)}
         ${holdBtn}
         ${inputs}
         ${r.d ? '<p class="fine">Already logged. Change the numbers and log it again, or move on.</p>' : ''}
@@ -2890,6 +2955,7 @@ document.addEventListener('click', e => {
   const w = inRun ? run.w : state.week, d = inRun ? run.d : state.view;
 
   if (act === 'pr-close') { closePR(); return; }
+  if (act.startsWith('comp-') || act.startsWith('heat-')) { compAction(act, t); return; }
   if (inRun && (act.startsWith('run-') || act.startsWith('rest-') || act.startsWith('hold-') || act === 'step' || act === 'sound' || act === 'splash-go' || act.startsWith('sw-'))) { runAction(act, t); return; }
   if (act === 'goto-ch') {
     const card = document.getElementById('ex-' + t.dataset.slot);
@@ -2970,6 +3036,11 @@ document.addEventListener('click', e => {
 
 document.addEventListener('input', e => {
   const t = e.target;
+  if (t.dataset.act === 'comp-name') {
+    const p = roster().find(x => x.id === t.dataset.p);
+    if (p) { p.name = t.value; save(true); }
+    return;
+  }
   const inRun = run && $run.contains(t);
   const w = inRun ? run.w : state.week, d = inRun ? run.d : state.view;
   if (t.dataset.f && !inRun) {
@@ -2988,6 +3059,12 @@ document.addEventListener('input', e => {
 
 document.addEventListener('change', e => {
   const t = e.target;
+  if (t.dataset.act === 'comp-in' && comp) {
+    const ids = Array.from($comp.querySelectorAll('[data-act="comp-in"]')).filter(x => x.checked).map(x => x.dataset.p);
+    setSquad(comp.w, comp.d, ids);
+    renderComp();
+    return;
+  }
   const inRun = run && $run.contains(t);
   const w = inRun ? run.w : state.week, d = inRun ? run.d : state.view;
   if (t.dataset.act === 'warm') {
@@ -3006,7 +3083,463 @@ document.addEventListener('change', e => {
   }
 });
 
+document.addEventListener('keydown', e => {
+  const t = e.target;
+  if (e.key === 'Enter' && t.dataset && t.dataset.in) {
+    e.preventDefault();
+    const b = t.parentElement.querySelector('[data-act="comp-add"]');
+    if (b) b.click();
+  }
+});
+
 document.addEventListener('toggle', e => { if (e.target.tagName === 'DETAILS' && e.target.open) kickAnim(); }, true);
+
+/* =====================================================================
+   Squad competition: several players train together, each gets their
+   own times or max reps, and a points leaderboard ranks the day.
+   The main athlete ("me") is the one whose sets fill the main log.
+   ===================================================================== */
+const METRIC = {
+  time: { label: 'Fastest time', unit: 'sec', low: true, fmt: v => fmtT(v) },
+  hold: { label: 'Longest hold', unit: 'sec', low: false, fmt: v => (+v).toFixed(1) },
+  reps: { label: 'Max reps', unit: 'reps', low: false, fmt: v => String(Math.round(v)) }
+};
+const ICON_WATCH = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="13.5" r="7.5"/><path d="M12 13.5V9.5M9.5 2.5h5M18.5 6.5l1.5-1.5"/></svg>';
+const ICON_GROUP = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3 19.5c.6-3.3 3-5.2 6-5.2s5.4 1.9 6 5.2"/><circle cx="17" cy="9" r="2.6"/><path d="M16.2 14.4c2.5.2 4.3 1.9 4.8 4.6"/></svg>';
+
+// Max-rep contests only where an all-out set is safe and fair (no plyometrics, feints or heavy bars).
+const MAXREPS = new Set(['pushup', 'invrow', 'lunge', 'rfess', 'stepup', 'latlunge', 'calf', 'slbridge', 'dbrow', 'dbbench', 'hkpress']);
+const BONUS_EVENTS = ['pushup', 'hollow'];
+function compMetric(ex) {
+  if (!ex) return null;
+  if (ex.type === 'drill') return 'time';
+  if (ex.type === 'check') return ex.word === 'Round' ? null : 'time';
+  if (ex.type === 'time') return 'hold';
+  return MAXREPS.has(ex.id) ? 'reps' : null;
+}
+const metricOfSid = sid => compMetric(sidEx(sid));
+const better = (m, a, b) => (METRIC[m].low ? a < b : a > b);
+function roster() {
+  if (!Array.isArray(state.roster) || !state.roster.length) state.roster = [{ id: 'me', name: 'Athlete' }];
+  return state.roster;
+}
+const pname = pid => { const p = roster().find(x => x.id === pid); return (p && p.name.trim()) || 'Player'; };
+const activeRoster = () => roster().filter(p => !p.hidden);
+// Who is in today's session; carries the most recent squad forward.
+function squadOf(w, d) {
+  const ids = activeRoster().map(p => p.id);
+  const pick = sq => ids.filter(id => sq.includes(id));
+  const s = session(w, d, false);
+  if (s && Array.isArray(s.squad)) return pick(s.squad);
+  const order = k => { const m = k.match(/^w(\d+)([ABC])$/); return m ? +m[1] * 3 + DAY_KEYS.indexOf(m[2]) : -1; };
+  const prior = Object.entries(state.sessions).filter(([k, x]) => Array.isArray(x.squad) && order(k) <= order(key(w, d)))
+    .sort((a, b) => order(b[0]) - order(a[0]));
+  return prior.length ? pick(prior[0][1].squad) : ['me'];
+}
+function setSquad(w, d, ids) { session(w, d, true).squad = ids; save(); }
+
+// Exercises today that can be a competition event.
+function dayEvents(w, d) {
+  const out = [], seen = new Set();
+  for (const slot of DAYS[d].slots) {
+    const ex = exAt(slot, w), inf = info(ex, w, d), m = compMetric(ex);
+    if (!m || seen.has(inf.sid)) continue;
+    seen.add(inf.sid);
+    out.push({ sid: inf.sid, name: inf.name, metric: m, num: slot.num, ex });
+  }
+  // Bonus contests that need no equipment, available any day.
+  for (const id of BONUS_EVENTS) if (!seen.has(id)) out.push({ sid: id, name: pick3(LIB[id].name, w), metric: compMetric(LIB[id]), num: 'Bonus:', ex: LIB[id], bonus: true });
+  return out;
+}
+// Default events: today's timed drills and sprints (not the braking drill) plus the PR Challenge exercise.
+function defaultEvents(w, d) {
+  const dc = dayChallenge(w, d), chSid = dc ? info(dc.ex, w, d).sid : null;
+  return dayEvents(w, d).filter(e => !e.bonus && ((e.metric === 'time' && e.ex.id !== 'decel') || e.sid === chSid)).map(e => e.sid);
+}
+function misTapCheck(sid, pid, v) {
+  const ex = sidEx(sid);
+  if (ex && ex.minT && v < ex.minT) toast(`${pname(pid)}: ${fmtT(v)} sec looks like a mis-tap. Tap Undo if it was.`);
+}
+function eventsFor(w, d) {
+  const s = session(w, d, false);
+  return s && s.comp && s.comp.events ? s.comp.events : defaultEvents(w, d);
+}
+const resFor = (w, d) => { const s = session(w, d, false); return (s && s.comp && s.comp.res) || {}; };
+function ensureComp(w, d) {
+  const s = session(w, d, true);
+  if (!s.comp) s.comp = {};
+  if (!s.comp.events) s.comp.events = defaultEvents(w, d);
+  if (!s.comp.res) s.comp.res = {};
+  return s.comp;
+}
+const bestOf = (vals, m) => {
+  const v = (vals || []).map(Number).filter(x => x > 0);
+  return v.length ? (METRIC[m].low ? Math.min(...v) : Math.max(...v)) : null;
+};
+function standings(sid, m, byP, squad) {
+  const rows = squad.map(pid => ({ pid, best: bestOf(byP[pid], m), vals: byP[pid] || [] }));
+  const ranked = rows.filter(r => r.best != null).sort((a, b) => (METRIC[m].low ? a.best - b.best : b.best - a.best));
+  let rank = 0, prev = null;
+  ranked.forEach((r, i) => { if (r.best !== prev) rank = i + 1; r.rank = rank; prev = r.best; });
+  return { ranked, unranked: rows.filter(r => r.best == null) };
+}
+function leaderOf(w, d, sid) {
+  const m = metricOfSid(sid), r = standings(sid, m, resFor(w, d)[sid] || {}, squadOf(w, d)).ranked;
+  return r.length >= 2 && r[1].rank !== 1 ? r[0].pid : null;
+}
+// Points by place in each event: with n results, 1st gets n, last gets 1.
+function overall(w, d) {
+  const squad = squadOf(w, d), res = resFor(w, d), tot = {};
+  squad.forEach(pid => { tot[pid] = { pid, pts: 0, wins: 0, events: 0 }; });
+  for (const sid of eventsFor(w, d)) {
+    const m = metricOfSid(sid);
+    if (!m) continue;
+    const st = standings(sid, m, res[sid] || {}, squad), n = st.ranked.length;
+    st.ranked.forEach(r => { const t = tot[r.pid]; t.pts += n - r.rank + 1; t.events++; if (r.rank === 1 && n > 1) t.wins++; });
+  }
+  const list = Object.values(tot).filter(t => t.events > 0).sort((a, b) => b.pts - a.pts || b.wins - a.wins);
+  let rank = 0, prev = null;
+  list.forEach((t, i) => { const k = t.pts + ':' + t.wins; if (k !== prev) rank = i + 1; t.rank = rank; prev = k; });
+  return list;
+}
+// A player's best in this exercise from earlier sessions (for PBs).
+function prevBest(pid, sid, m, w, d) {
+  const order = k => { const x = k.match(/^w(\d+)([ABC])$/); return x ? +x[1] * 3 + DAY_KEYS.indexOf(x[2]) : -1; };
+  const now = order(key(w, d));
+  let b = null;
+  for (const [k, s] of Object.entries(state.sessions)) {
+    if (order(k) >= now || !s.comp || !s.comp.res || !s.comp.res[sid]) continue;
+    const v = bestOf(s.comp.res[sid][pid], m);
+    if (v != null && (b == null || better(m, v, b))) b = v;
+  }
+  return b;
+}
+function addResult(w, d, sid, pid, val) {
+  const c = ensureComp(w, d), m = metricOfSid(sid);
+  if (!c.events.includes(sid)) c.events.push(sid);
+  const byP = c.res[sid] = c.res[sid] || {};
+  const todayPrev = bestOf(byP[pid], m), pbPrev = prevBest(pid, sid, m, w, d);
+  byP[pid] = (byP[pid] || []).concat(+val);
+  save();
+  const isPB = pbPrev != null && better(m, +val, pbPrev) && (todayPrev == null || better(m, +val, todayPrev));
+  return isPB;
+}
+function announce(w, d, sid, leaderBefore, pbs) {
+  const m = metricOfSid(sid), lead = leaderOf(w, d, sid), msgs = [];
+  if (lead && lead !== leaderBefore) {
+    const best = bestOf(resFor(w, d)[sid][lead], m);
+    msgs.push(`${pname(lead)} takes the lead in ${sidName(sid, w)}: ${METRIC[m].fmt(best)} ${METRIC[m].unit}`);
+  }
+  if (pbs.length) msgs.push(`New PB for ${pbs.map(pname).join(', ')}`);
+  if (msgs.length) { toast(msgs.join('. ') + '!'); confetti(90); fanfare(); }
+}
+
+/* ---------- Cards on the day page and in Run workout ---------- */
+function medal(rank) { return `<span class="medal m${rank || 0}">${rank || '&ndash;'}</span>`; }
+function squadCard(w, d) {
+  const squad = squadOf(w, d), ov = overall(w, d);
+  return `<section class="sec squad-card">
+    <h2>${ICON_GROUP}Squad competition</h2>
+    <p>${squad.length > 1 ? `${squad.length} players today: ${esc(squad.map(pname).join(', '))}.` : 'Training solo today. Add players to time everyone separately, log max reps and keep a leaderboard.'}</p>
+    ${ov.length ? `<ol class="mini-board">${ov.slice(0, 3).map(t => `<li>${medal(t.rank)}<span>${esc(pname(t.pid))}</span><b>${t.pts} pts</b></li>`).join('')}</ol>` : ''}
+    <button class="btn ghost" data-act="comp-open">${squad.length > 1 ? 'Open leaderboard' : 'Set up the squad'}</button>
+  </section>`;
+}
+function squadRunBtn(ex, w, d, inf) {
+  const squad = squadOf(w, d), m = compMetric(ex);
+  if (squad.length < 2 || !m) return '';
+  const r = standings(inf.sid, m, resFor(w, d)[inf.sid] || {}, squad).ranked;
+  const lead = r.length ? `Leader: ${pname(r[0].pid)}, ${METRIC[m].fmt(r[0].best)} ${METRIC[m].unit}` : 'No squad results yet for this one.';
+  const label = m === 'reps' ? 'Squad max reps' : m === 'hold' ? 'Squad hold-off' : 'Time the squad';
+  return `<button class="btn squad-btn" data-act="comp-open" data-sid="${inf.sid}">${ICON_GROUP}${label}</button><p class="fine squad-lead">${esc(lead)}</p>`;
+}
+
+/* ---------- Competition overlay ---------- */
+const $comp = document.getElementById('comp');
+let comp = null; // { w, d, focus, heat, fromRun }
+
+function openComp(sid, fromRun) {
+  const w = fromRun && run ? run.w : state.week, d = fromRun && run ? run.d : state.view;
+  if (!DAYS[d]) return;
+  comp = { w, d, focus: sid || null, heat: null, fromRun: !!fromRun };
+  if (sid) { const c = ensureComp(w, d); if (!c.events.includes(sid)) { c.events.push(sid); save(); } }
+  $comp.hidden = false;
+  document.body.classList.add('locked');
+  audioOn();
+  renderComp();
+}
+function closeComp() {
+  comp = null;
+  $comp.hidden = true;
+  $comp.innerHTML = '';
+  if (run) renderRun(); else { document.body.classList.remove('locked'); render(); }
+}
+
+function squadEditor(w, d, squad) {
+  const rows = activeRoster().map(p => `<div class="sq-row">
+      <input type="checkbox" data-act="comp-in" data-p="${p.id}"${squad.includes(p.id) ? ' checked' : ''} aria-label="${esc(p.name)} is training today">
+      <input class="sq-name" data-act="comp-name" data-p="${p.id}" value="${esc(p.name)}" aria-label="Player name" autocomplete="off">
+      ${p.id === 'me' ? '<span class="sq-tag">Main log</span>' : `<button class="sq-del" data-act="comp-del" data-p="${p.id}" aria-label="Remove ${esc(p.name)}">Remove</button>`}
+    </div>`).join('');
+  return `<section class="sec">
+    <h2>Who's training today?</h2>
+    <p>Tick everyone taking part. Names are saved for next time.</p>
+    <div class="sq-list">${rows}</div>
+    <button class="btn ghost" data-act="comp-addp" style="margin-top:10px">Add player</button>
+    <p class="fine">${squad.length} ${squad.length === 1 ? 'player' : 'players'} today. "Main log" is the athlete whose sets fill the training log.</p>
+  </section>`;
+}
+function standingsCard(w, d) {
+  const ov = overall(w, d), n = squadOf(w, d).length;
+  if (!ov.length) {
+    return `<section class="sec"><h2>Today's leaderboard</h2><p>Standings appear as results come in. Each event scores points by place: with ${Math.max(n, 2)} players, 1st gets ${Math.max(n, 2)} points, 2nd gets ${Math.max(n, 2) - 1}, and so on.</p></section>`;
+  }
+  const top = ov.slice(0, 3);
+  const podium = [top[1], top[0], top[2]].map((t, i) => t ? `<div class="pod p${t.rank}${i === 1 ? ' first' : ''}"><span class="pod-name">${esc(pname(t.pid))}</span><span class="pod-pts">${t.pts} pts</span><span class="pod-block">${t.rank}</span></div>` : '<div class="pod empty"></div>').join('');
+  return `<section class="sec">
+    <h2>Today's leaderboard</h2>
+    <div class="podium">${podium}</div>
+    <table class="board"><thead><tr><th></th><th>Player</th><th class="num">Points</th><th class="num">Wins</th></tr></thead>
+    <tbody>${ov.map(t => `<tr><td>${medal(t.rank)}</td><td>${esc(pname(t.pid))}</td><td class="num">${t.pts}</td><td class="num">${t.wins}</td></tr>`).join('')}</tbody></table>
+    <p class="fine">Points by place in each event: 1st gets one point per player who logged a result, down to 1 point for last.</p>
+  </section>`;
+}
+function eventCard(w, d, sid, squad, res) {
+  const m = metricOfSid(sid), M = METRIC[m], name = sidName(sid, w);
+  const st = standings(sid, m, res[sid] || {}, squad);
+  const rows = st.ranked.concat(st.unranked).map(r => {
+    const prev = r.best != null ? prevBest(r.pid, sid, m, w, d) : null;
+    const pb = prev != null && better(m, r.best, prev);
+    return `<div class="crow">
+      ${medal(r.rank)}
+      <span class="cname">${esc(pname(r.pid))}${pb ? '<span class="pb">PB</span>' : ''}<small>${r.vals.length ? r.vals.map(v => M.fmt(v)).join(', ') : 'No result yet'}</small></span>
+      <span class="cbest">${r.best != null ? M.fmt(r.best) : ''}</span>
+      <div class="cin">
+        <input inputmode="${m === 'reps' ? 'numeric' : 'decimal'}" data-in="${sid}|${r.pid}" placeholder="${M.unit}" aria-label="${esc(pname(r.pid))}, ${esc(name)} result in ${M.unit}">
+        <button class="cbtn" data-act="comp-add" data-sid="${sid}" data-p="${r.pid}">Add</button>
+        ${m !== 'reps' ? `<button class="cbtn watch" data-act="heat-open" data-sid="${sid}" data-p="${r.pid}" aria-label="Time ${esc(pname(r.pid))}">${ICON_WATCH}</button>` : ''}
+        ${r.vals.length ? `<button class="cbtn undo" data-act="comp-undo" data-sid="${sid}" data-p="${r.pid}" aria-label="Remove ${esc(pname(r.pid))}'s last result">Undo</button>` : ''}
+      </div>
+    </div>`;
+  }).join('');
+  const together = m !== 'reps' && squad.length > 1
+    ? `<button class="btn heat-all" data-act="heat-open" data-sid="${sid}">${ICON_WATCH}${m === 'hold' ? 'Hold-off: time everyone' : 'Race together: time everyone'}</button>` : '';
+  return `<section class="sec ev${comp && comp.focus === sid ? ' focus' : ''}" id="ev-${sid}">
+    <div class="ev-hd"><div><h2>${esc(name)}</h2><p>${M.label}${m === 'reps' ? ': one all-out set, good form only' : m === 'hold' ? ': last one holding wins' : ': best of everyone\'s tries'}</p></div>
+      <button class="ev-del" data-act="comp-evdel" data-sid="${sid}" aria-label="Remove ${esc(name)} from the competition">Remove</button></div>
+    ${together}
+    <div class="crows">${rows}</div>
+  </section>`;
+}
+function addEventCard(w, d) {
+  const evs = eventsFor(w, d), opts = dayEvents(w, d).filter(e => !evs.includes(e.sid));
+  if (!opts.length) return '';
+  return `<section class="sec">
+    <h2>Add an event</h2>
+    <p>Turn any of today's exercises into a contest.</p>
+    <div class="add-ev"><select id="evPick" aria-label="Exercise to add">${opts.map(e => `<option value="${e.sid}">${esc(e.num + ' ' + e.name)} (${METRIC[e.metric].label.toLowerCase()})</option>`).join('')}</select>
+    <button class="btn" data-act="comp-evadd">Add</button></div>
+  </section>`;
+}
+
+/* ---------- Heat timer: one clock, a stop button per runner ---------- */
+function heatClock(H) {
+  if (H.phase === 'setup') return '0.00';
+  if (H.phase === 'ready') return String(Math.max(1, Math.ceil((H.end - Date.now()) / 1000)));
+  const t = (Date.now() - H.start) / 1000;
+  return H.metric === 'hold' ? t.toFixed(1) : t.toFixed(2);
+}
+function heatView(w, d) {
+  const H = comp.heat, M = METRIC[H.metric], squad = squadOf(w, d);
+  const chooser = H.phase === 'setup'
+    ? `<p class="fine">Who's in this ${H.metric === 'hold' ? 'hold-off' : 'heat'}? Tap to add or remove. One player for timing one at a time.</p>
+       <div class="chips-pick">${squad.map(pid => `<button class="pick${H.runners.includes(pid) ? ' on' : ''}" data-act="heat-pick" data-p="${pid}" aria-pressed="${H.runners.includes(pid)}">${esc(pname(pid))}</button>`).join('')}</div>` : '';
+  const lanes = H.runners.map(pid => {
+    const t = H.times[pid];
+    return `<button class="lane${t != null ? ' done' : ''}" data-act="heat-lap" data-p="${pid}"${H.phase !== 'go' || t != null ? ' disabled' : ''}>
+      <span class="lane-name">${esc(pname(pid))}</span>
+      <span class="lane-t">${t != null ? `${M.fmt(t)} ${M.unit}` : H.phase === 'go' ? (H.metric === 'hold' ? 'Tap when they drop' : 'Tap at the finish') : 'Ready'}</span></button>`;
+  }).join('');
+  const label = H.phase === 'go' ? 'Go!' : H.phase === 'ready' ? 'Get set' : 'Ready';
+  return `<h2 class="heat-title">${esc(sidName(H.sid, w))}</h2>
+    <p class="run-tip">${H.metric === 'hold' ? 'Everyone starts holding on GO. Tap a name the moment that player drops out.' : 'Runners go on the beep. Tap each name as that runner crosses the finish.'}</p>
+    ${chooser}
+    <div class="hold-view" id="heatView" data-phase="${H.phase === 'go' ? 'go' : 'ready'}"><div class="lbl">${label}</div><div class="clock" id="heatClock">${heatClock(H)}</div></div>
+    <div class="lanes">${lanes}</div>
+    <div class="heat-actions">${H.phase === 'setup'
+      ? `<button class="btn" data-act="heat-start"${H.runners.length ? '' : ' disabled'}>Start: 3, 2, 1, go</button>`
+      : H.phase === 'go' ? '<button class="btn ghost" data-act="heat-end">End and save</button>' : ''}</div>`;
+}
+function openHeat(sid, pid) {
+  const { w, d } = comp, m = metricOfSid(sid);
+  comp.heat = { sid, metric: m, phase: 'setup', runners: pid ? [pid] : squadOf(w, d).slice(), times: {}, beeped: {}, pbs: [], leaderBefore: leaderOf(w, d, sid) };
+  renderComp();
+}
+function startHeat() {
+  const H = comp.heat;
+  H.phase = 'ready'; H.end = Date.now() + 3000;
+  beep(660, 90);
+  renderComp();
+  requestAnimationFrame(heatLoop);
+}
+function heatLoop() {
+  const H = comp && comp.heat;
+  if (!H || H.phase === 'setup') return;
+  const now = Date.now();
+  if (H.phase === 'ready') {
+    const sLeft = Math.ceil((H.end - now) / 1000);
+    if (sLeft > 0 && sLeft < 3 && !H.beeped[sLeft]) { H.beeped[sLeft] = 1; beep(660, 90); }
+    if (now >= H.end) { H.phase = 'go'; H.start = now; beep(990, 260); buzz(); renderComp(); }
+  } else if (now - H.start > 300000) { endHeat(); return; }
+  const c = document.getElementById('heatClock');
+  if (c) c.textContent = heatClock(H);
+  requestAnimationFrame(heatLoop);
+}
+function lapHeat(pid) {
+  const H = comp.heat;
+  if (!H || H.phase !== 'go' || H.times[pid] != null) return;
+  const t = +((Date.now() - H.start) / 1000).toFixed(H.metric === 'hold' ? 1 : 2);
+  H.times[pid] = t;
+  beep(880, 80);
+  if (addResult(comp.w, comp.d, H.sid, pid, t)) H.pbs.push(pid);
+  if (H.metric === 'time') misTapCheck(H.sid, pid, t);
+  if (H.runners.every(p => H.times[p] != null)) endHeat(); else renderComp();
+}
+function endHeat() {
+  const H = comp.heat;
+  if (!H) return;
+  comp.heat = null;
+  comp.focus = H.sid;
+  renderComp();
+  if (Object.keys(H.times).length) announce(comp.w, comp.d, H.sid, H.leaderBefore, H.pbs);
+  if (H.times.me != null) logMainToRun(H.sid, H.times.me);
+}
+// When opened from Run workout, the main athlete's result also logs the current set.
+function logMainToRun(sid, val) {
+  if (!comp || !comp.fromRun || !run || run.rest || run.hold || run.sw) return;
+  const st = buildSteps(run.w, run.d)[run.idx];
+  if (!st || st.kind !== 'set' || info(st.ex, run.w, run.d).sid !== sid) return;
+  const row = rowsFor(run.w, run.d, st.ex, false)[st.i];
+  if (row && row.d) return;
+  logRunSet(st.ex.type === 'check' ? null : st.ex.type === 'drill' ? String(val) : String(Math.round(val)));
+}
+
+function renderComp() {
+  if (!comp) return;
+  const { w, d } = comp;
+  const scroller = $comp.querySelector('.run-body');
+  const top = scroller ? scroller.scrollTop : 0;
+  const squad = squadOf(w, d), res = resFor(w, d);
+  const body = comp.heat ? heatView(w, d)
+    : squadEditor(w, d, squad) + standingsCard(w, d)
+      + eventsFor(w, d).filter(metricOfSid).map(sid => eventCard(w, d, sid, squad, res)).join('')
+      + addEventCard(w, d);
+  $comp.innerHTML = `
+    <div class="run-top"><div class="wrap">
+      <button class="run-close" data-act="comp-close">${comp.heat ? 'Back' : 'Done'}</button>
+      <div class="run-where">Squad competition<span>Week ${w}, ${DAYS[d].title}</span></div>
+    </div></div>
+    <div class="run-body"><div class="wrap">${body}</div></div>`;
+  const sc = $comp.querySelector('.run-body');
+  if (comp.heat) return;
+  if (comp.focus && !comp.scrolled) {
+    comp.scrolled = true;
+    const el = document.getElementById('ev-' + comp.focus);
+    if (el) el.scrollIntoView({ block: 'start' });
+  } else if (sc) sc.scrollTop = top;
+}
+
+function compAction(act, t) {
+  if (act === 'comp-open') { openComp(t.dataset.sid || null, run && $run.contains(t)); return; }
+  if (!comp) return;
+  const { w, d } = comp;
+  if (act === 'comp-close') { if (comp.heat) { const H = comp.heat; comp.heat = null; renderComp(); if (Object.keys(H.times).length) announce(w, d, H.sid, H.leaderBefore, H.pbs); } else closeComp(); }
+  else if (act === 'comp-addp') {
+    const r = roster(), id = 'p' + Date.now().toString(36);
+    r.push({ id, name: `Player ${activeRoster().length + 1}` });
+    setSquad(w, d, squadOf(w, d).concat(id));
+    renderComp();
+    const inp = $comp.querySelector(`.sq-name[data-p="${id}"]`);
+    if (inp) { inp.focus(); inp.select(); }
+  }
+  else if (act === 'comp-del') {
+    const p = roster().find(x => x.id === t.dataset.p);
+    if (p) p.hidden = true;
+    setSquad(w, d, squadOf(w, d).filter(id => id !== t.dataset.p));
+    renderComp();
+  }
+  else if (act === 'comp-add') {
+    const sid = t.dataset.sid, pid = t.dataset.p, m = metricOfSid(sid);
+    const inp = $comp.querySelector(`[data-in="${sid}|${pid}"]`);
+    const v = num(inp && inp.value);
+    if (v == null || v <= 0) { toast(`Type ${pname(pid)}'s ${m === 'reps' ? 'reps' : 'time in seconds'} first.`); if (inp) inp.focus(); return; }
+    const leaderBefore = leaderOf(w, d, sid);
+    const pb = addResult(w, d, sid, pid, m === 'reps' ? Math.round(v) : v);
+    comp.focus = sid;
+    renderComp();
+    announce(w, d, sid, leaderBefore, pb ? [pid] : []);
+    if (m === 'time') misTapCheck(sid, pid, v);
+    if (pid === 'me') logMainToRun(sid, v);
+  }
+  else if (act === 'comp-undo') {
+    const c = ensureComp(w, d), byP = c.res[t.dataset.sid] || {};
+    if (byP[t.dataset.p]) { byP[t.dataset.p].pop(); save(); }
+    renderComp();
+  }
+  else if (act === 'comp-evdel') {
+    const c = ensureComp(w, d);
+    c.events = c.events.filter(s => s !== t.dataset.sid);
+    save(); renderComp();
+  }
+  else if (act === 'comp-evadd') {
+    const sel = document.getElementById('evPick');
+    if (!sel) return;
+    const c = ensureComp(w, d);
+    if (!c.events.includes(sel.value)) c.events.push(sel.value);
+    comp.focus = sel.value; comp.scrolled = false;
+    save(); renderComp();
+  }
+  else if (act === 'heat-open') openHeat(t.dataset.sid, t.dataset.p || null);
+  else if (act === 'heat-pick') {
+    const H = comp.heat, pid = t.dataset.p;
+    H.runners = H.runners.includes(pid) ? H.runners.filter(x => x !== pid) : squadOf(w, d).filter(x => x === pid || H.runners.includes(x));
+    renderComp();
+  }
+  else if (act === 'heat-start') startHeat();
+  else if (act === 'heat-lap') lapHeat(t.dataset.p);
+  else if (act === 'heat-end') endHeat();
+}
+
+// All-time squad records for the Progress tab.
+function squadRecordsHtml() {
+  const best = {};
+  for (const [k, s] of Object.entries(state.sessions)) {
+    if (!s.comp || !s.comp.res) continue;
+    const wk = +k.slice(1, -1);
+    for (const [sid, byP] of Object.entries(s.comp.res)) {
+      const m = metricOfSid(sid);
+      if (!m) continue;
+      for (const [pid, vals] of Object.entries(byP)) {
+        const v = bestOf(vals, m);
+        if (v == null) continue;
+        const b = (best[sid] = best[sid] || {})[pid];
+        if (!b || better(m, v, b.v)) best[sid][pid] = { v, wk };
+      }
+    }
+  }
+  const sids = Object.keys(best);
+  if (!sids.length) return '';
+  return `<section class="sec">
+    <h2>Squad records</h2>
+    <p>Each player's all-time best in every squad event.</p>
+    ${sids.map(sid => {
+      const m = metricOfSid(sid), M = METRIC[m];
+      const rows = Object.entries(best[sid]).map(([pid, b]) => ({ pid, ...b })).sort((a, b) => (M.low ? a.v - b.v : b.v - a.v));
+      return `<h3 class="sq-rec">${esc(sidName(sid, rows[0].wk))}: ${M.label.toLowerCase()}</h3>
+        <table><tbody>${rows.map((r, i) => `<tr><td>${medal(i + 1)}</td><td>${esc(pname(r.pid))}</td><td class="num">${M.fmt(r.v)} ${M.unit}</td><td class="num">Wk ${r.wk}</td></tr>`).join('')}</tbody></table>`;
+    }).join('')}
+  </section>`;
+}
 
 /* ---------- Backup ---------- */
 function exportData() {
