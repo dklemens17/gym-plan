@@ -2445,9 +2445,12 @@ function openRun() {
   audioOn();
   const w = state.week, d = state.view;
   const s = session(w, d, true);
-  if (!s.done && (!s.startedAt || Date.now() - s.startedAt > 4 * 3600e3)) s.startedAt = Date.now();
+  // A finished session runs again from the warm-up, with its logged numbers filled in.
+  const again = !!s.done;
+  if (again || !s.startedAt || Date.now() - s.startedAt > 4 * 3600e3) s.startedAt = Date.now();
   save();
-  run = { w, d, idx: firstOpenStep(w, d), rest: null, hold: null, splashed: {}, fanfared: {} };
+  run = { w, d, idx: again ? 0 : firstOpenStep(w, d), again, rest: null, hold: null, splashed: {}, fanfared: {} };
+  if (again) toast('Running it again from the warm-up. Logged numbers are filled in; logging a set updates it.');
   $run.hidden = false;
   document.body.classList.add('locked');
   keepAwake(true);
@@ -2618,15 +2621,15 @@ function renderRun() {
     }
   } else {
     const c = counts(w, d);
-    const mins = s && s.startedAt ? Math.round(((s.done && s.doneAt ? Date.parse(s.doneAt) : Date.now()) - s.startedAt) / 60000) : null;
+    const mins = s && s.startedAt ? Math.round(((s.done && s.doneAt && !run.again ? Date.parse(s.doneAt) : Date.now()) - s.startedAt) / 60000) : null;
     const todays = computePRs().events.filter(e => e.w === w && e.d === d);
     body = `<div class="run-done"><h2>${c.done} of ${c.total} sets logged</h2>
       ${mins != null ? `<p class="run-tip">Session time: ${mins} min.</p>` : ''}
       ${todays.length ? `<div class="chal-callout">${ICON_TROPHY}<span><b>${todays.length} PR${todays.length > 1 ? 's' : ''} today</b>${todays.map(e => esc(sidName(e.sid, w) + ' ' + e.text)).join(', ')}</span></div>` : ''}
       <p class="run-tip">Add a note for next time, then finish the session.</p>
       <section class="sec"><h2>Notes</h2><textarea data-act="notes" id="runNotes" placeholder="How did it feel? Anything to change next time?" aria-label="Session notes"></textarea></section></div>`;
-    primary = s && s.done ? 'Close' : 'Finish session';
-    primaryAct = s && s.done ? 'run-close' : 'run-finish';
+    primary = s && s.done && !run.again ? 'Close' : 'Finish session';
+    primaryAct = s && s.done && !run.again ? 'run-close' : 'run-finish';
   }
 
   const pct = Math.round(run.idx / (total - 1) * 100);
@@ -2814,7 +2817,7 @@ function tickSession() {
   if (!el) return;
   const s = session(run.w, run.d, false);
   if (!s || !s.startedAt) { el.textContent = ''; return; }
-  const end = s.done && s.doneAt ? Date.parse(s.doneAt) : Date.now();
+  const end = s.done && s.doneAt && !run.again ? Date.parse(s.doneAt) : Date.now();
   el.textContent = fmtClock((end - s.startedAt) / 1000);
 }
 let actx = null;
